@@ -6,7 +6,7 @@ a{color:var(--green);text-underline-offset:.22em}
 a:focus-visible{outline:3px solid #427753;outline-offset:5px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0}
 .brand{display:flex;align-items:center;gap:.6rem;font-size:clamp(1.1rem,2.5vw,2rem);font-weight:850;color:var(--text);text-decoration:none;letter-spacing:-.04em}
-.brand-logo{display:block;width:clamp(2.5rem,5vw,3rem);height:auto;aspect-ratio:1;object-fit:contain;flex:none}
+.brand-logo{display:block;width:clamp(7rem,13vw,12rem);height:auto;object-fit:contain;flex:none}
 nav{display:flex;gap:clamp(.8rem,3vw,2.5rem)}
 nav a{font-weight:650;color:var(--text);text-decoration:none}
 nav a:hover{text-decoration:underline}
@@ -94,3 +94,7 @@ h1{font-size:clamp(2rem,3.05vw,3.45rem);line-height:1.1;letter-spacing:-.05em;fo
 .wizard-actions #wizard-back{margin-right:auto}
 
 .seo-faq details{border-bottom:1px solid #d8ded5;padding:16px 0}.seo-faq summary{cursor:pointer;font-weight:600}.seo-faq details p{margin:12px 0 0}.hero-copy .seo-kicker{font-weight:600;font-size:1rem}
+
+/* Wide Cívis wordmark */
+.brand{gap:.45rem;white-space:nowrap;letter-spacing:-.035em}
+@media(max-width:700px){.brand-logo{width:clamp(7rem,29vw,10rem)}.brand{font-size:1.3rem}.top nav{flex-wrap:wrap;gap:.65rem 1rem}}
