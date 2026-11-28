@@ -98,3 +98,9 @@ h1{font-size:clamp(2rem,3.05vw,3.45rem);line-height:1.1;letter-spacing:-.05em;fo
 /* Wide Cívis wordmark */
 .brand{gap:.45rem;white-space:nowrap;letter-spacing:-.035em}
 @media(max-width:700px){.brand-logo{width:clamp(7rem,29vw,10rem)}.brand{font-size:1.3rem}.top nav{flex-wrap:wrap;gap:.65rem 1rem}}
+
+/* Brand refinement */
+.brand{gap:0;flex-wrap:nowrap;white-space:nowrap;font-weight:600;letter-spacing:-.025em}.brand span{display:block;white-space:nowrap;color:#965b37;margin-left:-.35rem;font-size:clamp(1.1rem,2.2vw,1.85rem)}
+@media(max-width:700px){.brand span{font-size:1.25rem;margin-left:-.2rem}}
+
+@supports (background-clip:text){.brand span{background:linear-gradient(180deg,#754025 5%,#ad7048 40%,#965b37 65%,#713e25 100%);background-clip:text;-webkit-background-clip:text;color:transparent}}
