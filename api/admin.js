@@ -22,13 +22,24 @@ module.exports=async(req,res)=>{
  if(!authorized)return res.status(401).json({error:'Bejelentkezés szükséges.'});
  try{
  const sql=neon(process.env.DATABASE_URL||process.env.STORAGE_URL||process.env.STORAGE_DATABASE_URL);
- if(req.method==='GET'){const leads=await sql`select * from leads order by created_at desc limit 200`;const counts=await sql`select status,count(*)::int as count from leads group by status`;const clients=await sql`select * from clients order by created_at desc`;const projects=await sql`select p.*, c.name as client_name from projects p left join clients c on c.id=p.client_id order by p.created_at desc`;const tasks=await sql`select t.*,p.title as project_title from tasks t left join projects p on p.id=t.project_id order by t.completed,t.due_at nulls last`;const appointments=await sql`select a.*,c.name as client_name from appointments a left join clients c on c.id=a.client_id order by a.starts_at`;return res.json({leads,counts,clients,projects,tasks,appointments});}
+ if(req.method==='GET'){const leads=await sql`select * from leads order by created_at desc limit 200`;const counts=await sql`select status,count(*)::int as count from leads group by status`;const clients=await sql`select * from clients order by created_at desc`;const projects=await sql`select p.*, c.name as client_name from projects p left join clients c on c.id=p.client_id order by p.created_at desc`;const tasks=await sql`select t.*,p.title as project_title from tasks t left join projects p on p.id=t.project_id order by t.completed,t.due_at nulls last`;const appointments=await sql`select a.*,c.name as client_name from appointments a left join clients c on c.id=a.client_id order by a.starts_at`;const finances=await sql`select f.*, coalesce((select sum(amount) from project_payments where project_id=f.project_id),0) as paid from project_finances f`;const payments=await sql`select * from project_payments order by paid_on desc`;const websites=await sql`select w.*,c.name as client_name from websites w left join clients c on c.id=w.client_id order by w.name`;return res.json({leads,counts,clients,projects,tasks,appointments,finances,payments,websites});}
  if(req.method==='POST'){
  const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
  const str=(v,n=500)=>typeof v==='string'?v.trim().slice(0,n):'';
  const fail=(msg='Érvénytelen adat.',code=400)=>res.status(code).json({error:msg});
  const done=rows=>rows.length?res.json({ok:true}):fail('A rekord nem található vagy nem módosítható.',409);
  const instant=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v)&&Number.isFinite(Date.parse(v));
+ const date=v=>!v||(/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v);
+ const amount=v=>/^\d{1,12}$/.test(String(v))&&Number.isSafeInteger(Number(v));
+ if(body.action==='finance-save'&&uuid(body.project_id)&&amount(body.amount)&&date(body.due_date))return done(await sql`insert into project_finances(project_id,agreed_amount,due_date) values(${body.project_id},${Number(body.amount)},${body.due_date||null}) on conflict(project_id) do update set agreed_amount=excluded.agreed_amount,due_date=excluded.due_date returning project_id`);
+ if(body.action==='payment-add'&&uuid(body.project_id)&&amount(body.amount)&&Number(body.amount)>0&&body.paid_on&&date(body.paid_on))return done(await sql`insert into project_payments(project_id,amount,paid_on,notes) values(${body.project_id},${Number(body.amount)},${body.paid_on},${str(body.notes)}) returning id`);
+ if(body.action==='website-save'){
+ const name=str(body.name),domain=str(body.domain),client=body.client_id||null,dates=[body.domain_expiry,body.maintenance_due,body.warranty_until];
+ if(!name||!domain||!dates.every(date)||(client&&!uuid(client))||(body.id&&!uuid(body.id)))return fail();
+ const v=[name,domain,client,dates[0]||null,str(body.vercel_url),str(body.database_type),dates[1]||null,dates[2]||null];
+ if(body.id)return done(await sql`update websites set name=${v[0]},domain=${v[1]},client_id=${v[2]},domain_expiry=${v[3]},vercel_url=${v[4]},database_type=${v[5]},maintenance_due=${v[6]},warranty_until=${v[7]} where id=${body.id} returning id`);
+ return done(await sql`insert into websites(name,domain,client_id,domain_expiry,vercel_url,database_type,maintenance_due,warranty_until) values(${v[0]},${v[1]},${v[2]},${v[3]},${v[4]},${v[5]},${v[6]},${v[7]}) returning id`);
+ }
  if(body.action==='task-create'||body.action==='appointment-create'){
  const title=str(body.title), notes=str(body.notes,5000), ref=body.reference||null, time=body.time||null;
  if(!title||(ref&&!uuid(ref))||(time&&!instant(time))||(body.action==='appointment-create'&&!time))return fail();
