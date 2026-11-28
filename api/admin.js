@@ -22,8 +22,25 @@ module.exports=async(req,res)=>{
  if(!authorized)return res.status(401).json({error:'Bejelentkezés szükséges.'});
  try{
  const sql=neon(process.env.DATABASE_URL||process.env.STORAGE_URL||process.env.STORAGE_DATABASE_URL);
- if(req.method==='GET'){const leads=await sql`select * from leads order by created_at desc limit 200`;const counts=await sql`select status,count(*)::int as count from leads group by status`;return res.json({leads,counts});}
- if(req.method==='POST'&&body.action==='status'&&statuses.includes(body.status)&&/^[0-9a-f-]{36}$/i.test(body.id||'')){const rows=await sql`update leads set status=${body.status} where id=${body.id} returning id`;return res.status(rows.length?200:404).json({ok:!!rows.length});}
+ if(req.method==='GET'){const leads=await sql`select * from leads order by created_at desc limit 200`;const counts=await sql`select status,count(*)::int as count from leads group by status`;const clients=await sql`select * from clients order by created_at desc`;const projects=await sql`select p.*, c.name as client_name from projects p left join clients c on c.id=p.client_id order by p.created_at desc`;return res.json({leads,counts,clients,projects});}
+ if(req.method==='POST'){
+ const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+ const str=(v,n=500)=>typeof v==='string'?v.trim().slice(0,n):'';
+ const fail=(msg='Érvénytelen adat.',code=400)=>res.status(code).json({error:msg});
+ const done=rows=>rows.length?res.json({ok:true}):fail('A rekord nem található vagy nem módosítható.',409);
+ if(body.action==='edit'&&uuid(body.id)){
+ const name=str(body.name),email=str(body.email);if(!name||!/^\S+@\S+\.\S+$/.test(email))return fail();
+ return done(await sql`update leads set name=${name},email=${email},phone=${str(body.phone)},company=${str(body.company)},notes=${str(body.notes,5000)} where id=${body.id} returning id`);
+ }
+ if(body.action==='delete'&&uuid(body.id))return done(await sql`delete from leads where id=${body.id} and not exists(select 1 from clients where lead_id=${body.id}) and not exists(select 1 from appointments where lead_id=${body.id}) returning id`);
+ if(body.action==='convert'&&uuid(body.id))return done(await sql`with changed as (update leads set status='converted' where id=${body.id} and status<>'converted' and not exists(select 1 from clients where lead_id=${body.id}) returning *) insert into clients(lead_id,name,email,phone,company,notes) select id,name,email,phone,company,notes from changed returning id`);
+ if(body.action==='project-create'&&uuid(body.client_id)){
+ const title=str(body.title);if(!title)return fail();const due=str(body.due_date);if(due&&!/^\d{4}-\d{2}-\d{2}$/.test(due))return fail();
+ return done(await sql`insert into projects(client_id,title,description,due_date) values(${body.client_id},${title},${str(body.description,5000)},${due||null}) returning id`);
+ }
+ if(body.action==='project-status'&&uuid(body.id)&&['planning','proposal','development','review','delivered','closed'].includes(body.status))return done(await sql`update projects set status=${body.status} where id=${body.id} returning id`);
+ }
+ if(req.method==='POST'&&body.action==='status'&&statuses.includes(body.status)&&body.status!=='converted'&&/^[0-9a-f-]{36}$/i.test(body.id||'')){const rows=await sql`update leads set status=${body.status} where id=${body.id} and status<>'converted' returning id`;return res.status(rows.length?200:404).json({ok:!!rows.length});}
  return res.status(400).json({error:'Érvénytelen művelet.'});
  }catch(e){return res.status(500).json({error:'Adatbázis-hiba.'});}
 };
