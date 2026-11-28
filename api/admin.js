@@ -22,12 +22,23 @@ module.exports=async(req,res)=>{
  if(!authorized)return res.status(401).json({error:'Bejelentkezés szükséges.'});
  try{
  const sql=neon(process.env.DATABASE_URL||process.env.STORAGE_URL||process.env.STORAGE_DATABASE_URL);
- if(req.method==='GET'){const leads=await sql`select * from leads order by created_at desc limit 200`;const counts=await sql`select status,count(*)::int as count from leads group by status`;const clients=await sql`select * from clients order by created_at desc`;const projects=await sql`select p.*, c.name as client_name from projects p left join clients c on c.id=p.client_id order by p.created_at desc`;return res.json({leads,counts,clients,projects});}
+ if(req.method==='GET'){const leads=await sql`select * from leads order by created_at desc limit 200`;const counts=await sql`select status,count(*)::int as count from leads group by status`;const clients=await sql`select * from clients order by created_at desc`;const projects=await sql`select p.*, c.name as client_name from projects p left join clients c on c.id=p.client_id order by p.created_at desc`;const tasks=await sql`select t.*,p.title as project_title from tasks t left join projects p on p.id=t.project_id order by t.completed,t.due_at nulls last`;const appointments=await sql`select a.*,c.name as client_name from appointments a left join clients c on c.id=a.client_id order by a.starts_at`;return res.json({leads,counts,clients,projects,tasks,appointments});}
  if(req.method==='POST'){
  const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
  const str=(v,n=500)=>typeof v==='string'?v.trim().slice(0,n):'';
  const fail=(msg='Érvénytelen adat.',code=400)=>res.status(code).json({error:msg});
  const done=rows=>rows.length?res.json({ok:true}):fail('A rekord nem található vagy nem módosítható.',409);
+ const instant=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v)&&Number.isFinite(Date.parse(v));
+ if(body.action==='task-create'||body.action==='appointment-create'){
+ const title=str(body.title), notes=str(body.notes,5000), ref=body.reference||null, time=body.time||null;
+ if(!title||(ref&&!uuid(ref))||(time&&!instant(time))||(body.action==='appointment-create'&&!time))return fail();
+ if(body.action==='task-create')return done(await sql`insert into tasks(project_id,title,notes,due_at) values(${ref},${title},${notes},${time}) returning id`);
+ return done(await sql`insert into appointments(client_id,title,notes,starts_at) values(${ref},${title},${notes},${time}) returning id`);
+ }
+ if(body.action==='task-toggle'&&uuid(body.id)&&typeof body.completed==='boolean')return done(await sql`update tasks set completed=${body.completed} where id=${body.id} returning id`);
+ if(body.action==='task-delete'&&uuid(body.id))return done(await sql`delete from tasks where id=${body.id} returning id`);
+ if(body.action==='appointment-delete'&&uuid(body.id))return done(await sql`delete from appointments where id=${body.id} returning id`);
+ if(body.action==='appointment-reschedule'&&uuid(body.id)&&instant(body.time))return done(await sql`update appointments set starts_at=${body.time} where id=${body.id} returning id`);
  if(body.action==='edit'&&uuid(body.id)){
  const name=str(body.name),email=str(body.email);if(!name||!/^\S+@\S+\.\S+$/.test(email))return fail();
  return done(await sql`update leads set name=${name},email=${email},phone=${str(body.phone)},company=${str(body.company)},notes=${str(body.notes,5000)} where id=${body.id} returning id`);
