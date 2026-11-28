@@ -104,3 +104,7 @@ h1{font-size:clamp(2rem,3.05vw,3.45rem);line-height:1.1;letter-spacing:-.05em;fo
 @media(max-width:700px){.brand span{font-size:1.25rem;margin-left:-.2rem}}
 
 @supports (background-clip:text){.brand span{background:linear-gradient(180deg,#754025 5%,#ad7048 40%,#965b37 65%,#713e25 100%);background-clip:text;-webkit-background-clip:text;color:transparent}}
+
+/* Logo and wordmark: shared lower edge */
+.brand{align-items:flex-end;flex-wrap:nowrap;white-space:nowrap;gap:0}
+.brand span{flex:none;line-height:1;margin-bottom:.04em}
