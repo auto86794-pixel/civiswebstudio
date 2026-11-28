@@ -1,5 +1,6 @@
 const { neon } = require('@neondatabase/serverless');
 const crypto = require('node:crypto');
+const { handle07, load07 } = require('../lib/admin07');
 const statuses=['new','contacted','qualified','converted','closed'];
 const mac=(s,key)=>crypto.createHmac('sha256',key).update(s).digest('hex');
 const equal=(a,b)=>{const x=Buffer.from(String(a)),y=Buffer.from(String(b));return x.length===y.length&&crypto.timingSafeEqual(x,y)};
@@ -22,7 +23,12 @@ module.exports=async(req,res)=>{
  if(!authorized)return res.status(401).json({error:'Bejelentkezés szükséges.'});
  try{
  const sql=neon(process.env.DATABASE_URL||process.env.STORAGE_URL||process.env.STORAGE_DATABASE_URL);
- if(req.method==='GET'){const leads=await sql`select * from leads order by created_at desc limit 200`;const counts=await sql`select status,count(*)::int as count from leads group by status`;const clients=await sql`select * from clients order by created_at desc`;const projects=await sql`select p.*, c.name as client_name from projects p left join clients c on c.id=p.client_id order by p.created_at desc`;const tasks=await sql`select t.*,p.title as project_title from tasks t left join projects p on p.id=t.project_id order by t.completed,t.due_at nulls last`;const appointments=await sql`select a.*,c.name as client_name from appointments a left join clients c on c.id=a.client_id order by a.starts_at`;const finances=await sql`select f.*, coalesce((select sum(amount) from project_payments where project_id=f.project_id),0) as paid from project_finances f`;const payments=await sql`select * from project_payments order by paid_on desc`;const websites=await sql`select w.*,c.name as client_name from websites w left join clients c on c.id=w.client_id order by w.name`;const history=await sql`select * from client_history order by created_at desc`;const checklist=await sql`select * from project_checklist order by position,id`;return res.json({leads,counts,clients,projects,tasks,appointments,finances,payments,websites,history,checklist});}
+ if(req.method==='GET'&&(req.query?.document!==undefined||req.query?.export!==undefined)){
+  if(req.query.export!==undefined&&!['xlsx','json'].includes(req.query.export))return res.status(400).json({error:'Ismeretlen exportformátum.'});
+  return await handle07(req,res,sql,body);
+ }
+ if(req.method==='POST'&&['offer-save','document-upload','notification-send'].includes(body.action))return await handle07(req,res,sql,body);
+ if(req.method==='GET'){const leads=await sql`select * from leads order by created_at desc limit 200`;const counts=await sql`select status,count(*)::int as count from leads group by status`;const clients=await sql`select * from clients order by created_at desc`;const projects=await sql`select p.*, c.name as client_name from projects p left join clients c on c.id=p.client_id order by p.created_at desc`;const tasks=await sql`select t.*,p.title as project_title from tasks t left join projects p on p.id=t.project_id order by t.completed,t.due_at nulls last`;const appointments=await sql`select a.*,c.name as client_name from appointments a left join clients c on c.id=a.client_id order by a.starts_at`;const finances=await sql`select f.*, coalesce((select sum(amount) from project_payments where project_id=f.project_id),0) as paid from project_finances f`;const payments=await sql`select * from project_payments order by paid_on desc`;const websites=await sql`select w.*,c.name as client_name from websites w left join clients c on c.id=w.client_id order by w.name`;const history=await sql`select * from client_history order by created_at desc`;const checklist=await sql`select * from project_checklist order by position,id`;const extras=await load07(sql).catch(error=>{if(error.code==='42P01')return {migrationRequired:true};throw error;});return res.json({leads,counts,clients,projects,tasks,appointments,finances,payments,websites,history,checklist,...extras});}
  if(req.method==='POST'){
  const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
  const str=(v,n=500)=>typeof v==='string'?v.trim().slice(0,n):'';
@@ -70,5 +76,5 @@ module.exports=async(req,res)=>{
  }
  if(req.method==='POST'&&body.action==='status'&&statuses.includes(body.status)&&body.status!=='converted'&&/^[0-9a-f-]{36}$/i.test(body.id||'')){const rows=await sql`update leads set status=${body.status} where id=${body.id} and status<>'converted' returning id`;return res.status(rows.length?200:404).json({ok:!!rows.length});}
  return res.status(400).json({error:'Érvénytelen művelet.'});
- }catch(e){return res.status(500).json({error:'Adatbázis-hiba.'});}
+ }catch(e){if(res.headersSent)return;console.error('Admin request failed',e.code||e.name);return res.status(500).json({error:'A művelet átmenetileg nem sikerült.'});}
 };

@@ -1,0 +1,16 @@
+@page { size: A4; margin: 16mm; }
+body { margin: 28px auto; max-width: 185mm; padding: 0 20px; color: #172921; font: 15px/1.5 system-ui, sans-serif; }
+header { background: #153b2d; color: #fff; border-bottom: 4px solid #a87345; padding: 20px 26px; print-color-adjust: exact; }
+header p, header h1 { margin: 0; }
+h1 { font-size: 35px; }
+h2 { margin-bottom: .3em; }
+p { margin: .25em 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+section { margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { border-bottom: 1px solid #c6b8a3; text-align: left; padding: 9px; overflow-wrap: anywhere; }
+th { background: #efe8dc; print-color-adjust: exact; }
+th:last-child, td:last-child { width: 28%; text-align: right; }
+tr { break-inside: avoid; }
+.summary { margin: 18px 0; padding: 12px; border-left: 4px solid #a87345; font-weight: 700; }
+button { margin: 24px 0; padding: 10px; cursor: pointer; }
+@media print { body { margin: 0; padding: 0; } button { display: none; } }

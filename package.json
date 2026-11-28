@@ -1,1 +1,1 @@
-{"name":"civiswebstudio","version":"1.0.0","private":true,"dependencies":{"@neondatabase/serverless":"1.0.2"}}
+{"name":"civiswebstudio","version":"1.0.0","private":true,"dependencies":{"@neondatabase/serverless":"1.0.2","@vercel/blob":"^2.3.0","exceljs":"4.4.0"},"engines":{"node":"24.x"}}
