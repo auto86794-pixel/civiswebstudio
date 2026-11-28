@@ -46,3 +46,12 @@ function renderFollowup(d){
  for(const t of d.tasks)if(!t.completed&&t.due_at&&Date.parse(t.due_at)<now)add('Lejárt feladat',t.title,true);
  alerts.sort((a,b)=>Number(b.urgent)-Number(a.urgent));for(const x of alerts){const a=el('article','',r);el('h3',(x.urgent?'! ':'')+x.label,a);el('p',x.detail,a);}if(!alerts.length)el('p','Nincs aktuális emlékeztető.',r);
 }
+
+// 06: responsive navigation and local search of loaded records.
+const side=$('side-nav'),menu=$('menu-toggle'),search=$('global-search'),results=$('search-results');
+function closeMenu(){side.classList.remove('open');menu.setAttribute('aria-expanded','false');}
+menu.onclick=()=>{const open=side.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));};
+side.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;side.querySelectorAll('a').forEach(x=>x.classList.toggle('active',x===a));closeMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+document.addEventListener('click',e=>{if(!side.contains(e.target)&&!menu.contains(e.target))closeMenu();});
+search.addEventListener('input',()=>{results.replaceChildren();const q=search.value.trim().toLocaleLowerCase('hu');if(!q)return;let n=0;for(const id of ['leads','clients','projects','websites']){for(const a of $(id).querySelectorAll('article')){if(!a.textContent.toLocaleLowerCase('hu').includes(q))continue;const link=el('a',a.querySelector('h3')?.textContent||id,results);link.href='#'+id;link.onclick=e=>{e.preventDefault();a.scrollIntoView({block:'center'});};if(++n>=20)return;}}if(!n)el('p','Nincs találat.',results);});
