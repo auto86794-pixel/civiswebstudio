@@ -108,9 +108,13 @@ function printOffer(offer, client, project) {
   const doc = popup.document;
   doc.documentElement.lang = 'hu';
   doc.title = 'Ajánlat ' + offer.number;
+  const theme = doc.createElement('meta');
+  theme.name = 'color-scheme';
+  theme.content = 'only light';
+  doc.head.append(theme);
   const style = doc.createElement('link');
   style.rel = 'stylesheet';
-  style.href = new URL('/admin/offer-print.css', location.origin).href;
+  style.href = new URL('/admin/offer-print.css?v=07a', location.origin).href;
   doc.head.append(style);
   const header = el('header', '', doc.body);
   el('p', 'Cívis Webstúdió', header);
