@@ -110,3 +110,8 @@ h1{font-size:clamp(2rem,3.05vw,3.45rem);line-height:1.1;letter-spacing:-.05em;fo
 .brand span{flex:none;line-height:1;margin-bottom:clamp(.55rem,1.1vw,1rem)}
 
 @media(max-width:700px){.brand span{margin-bottom:clamp(.55rem,2.3vw,.85rem)}}
+
+.hero-copy{max-width:62%}
+.hero h1{max-width:22ch}
+#munkaim{margin-top:clamp(1.5rem,4vw,3rem)}
+@media(max-width:700px){.hero-copy{max-width:100%}}

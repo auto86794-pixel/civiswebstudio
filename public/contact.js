@@ -1,8 +1,4 @@
 const form = document.querySelector('#projekt-urlap');
-const redirect = document.createElement('input');
-redirect.type = 'hidden'; redirect.name = '_next';
-redirect.value = new URL('/koszonjuk.html', location.origin).href;
-form.append(redirect);
 const steps = [...form.querySelectorAll('.wizard-step')];
 const bars = [...form.querySelectorAll('.wizard-progress span')];
 const back = document.querySelector('#wizard-back');
@@ -31,7 +27,7 @@ form.addEventListener('submit',async e=>{
  document.querySelector('#wizard-features').value=features.join(', ')||'Nincs megadva';
  const data=Object.fromEntries(new FormData(form));data.features=features;data.id=requestId||(requestId=crypto.randomUUID());
  sending=true;submit.disabled=true;back.disabled=true;feedback.textContent='Mentés folyamatban…';
- try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'A mentés nem sikerült.');feedback.textContent='Az igényfelmérés mentve. E-mail továbbítása…';form.action='https://formsubmit.co/infociviswebstudio@gmail.com';HTMLFormElement.prototype.submit.call(form);}
+ try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'A mentés nem sikerült.');location.assign('/koszonjuk.html');}
  catch(err){feedback.textContent=err.message||'Kapcsolati hiba. Próbáld újra.';sending=false;submit.disabled=false;back.disabled=false;}
 });
 document.querySelectorAll('a[data-service]').forEach(link=>link.addEventListener('click',()=>{const radio=[...form.querySelectorAll('[name="service"]')].find(x=>x.value===link.dataset.service);if(radio)radio.checked=true;show(0);}));
