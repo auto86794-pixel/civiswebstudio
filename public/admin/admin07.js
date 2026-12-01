@@ -207,7 +207,7 @@ function renderDocuments(data) {
 
 function renderNotifications(data) {
   const root = $('notifications');
-  el('p', 'Címzett · infociviswebstudio@gmail.com', root);
+  el('p', 'Címzett · infowebstudiox@gmail.com', root);
   if (!data.integrations.notifications) {
     el('p', 'A küldéshez állítsd be a Brevo API-kulcsot és a hitelesített feladó e-mail-címét.', root);
     return;

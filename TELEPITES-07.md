@@ -4,7 +4,7 @@ A ZIP a teljes projektet tartalmazza. A meglévő Vercel projekthez tartozó Git
 
 1. A használt Neon adatbázis SQL Editorában futtasd a `migrations/07.sql` fájlt. A migráció meglévő 06-os adatbázisra készült, ismételten futtatható.
 2. A Vercel projekt Storage részén csatlakoztass egy **Private** Vercel Blob tárhelyet. A projekt környezetében a `BLOB_READ_WRITE_TOKEN` változót használja a dokumentumtár.
-3. A Vercelben legyen elérhető a `BREVO_API_KEY` és a Brevóban hitelesített feladói cím a `BREVO_SENDER_EMAIL` változóban. Az automatikus értesítés címzettje az `infociviswebstudio@gmail.com`.
+3. A Vercelben legyen elérhető a `BREVO_API_KEY`. Az automatikus értesítések feladója és címzettje a Brevóban hitelesített `infowebstudiox@gmail.com`.
 4. A változók hozzáadása után indíts új Vercel telepítést. Az `/admin` oldalon próbálj ki egy ajánlatmentést, dokumentumfeltöltést és a két exportot. Az Értesítések menüből próbaüzenet küldhető. Az automatikus értesítést a nyilvános űrlapról beküldött új érdeklődéssel ellenőrizheted.
 
 ## Használat
