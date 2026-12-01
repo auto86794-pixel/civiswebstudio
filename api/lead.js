@@ -13,8 +13,16 @@ module.exports=async(req,res)=>{
  try{const sql=neon(process.env.DATABASE_URL||process.env.STORAGE_URL||process.env.STORAGE_DATABASE_URL);const answers=JSON.stringify({'Cél':b.goal,'Funkciók':b.features.join(', ')||'Nincs megadva','Indítás':b.timing,'Kapcsolatfelvételi hozzájárulás':'Igen'});const inserted=await sql`insert into leads(id,name,email,phone,company,project_type,answers,notes) values(${b.id},${name},${email},${phone},${company},${b.service},${answers}::jsonb,${notes}) on conflict(id) do nothing returning id`;
  if(inserted.length&&notificationsConfigured()){
    await sendNotification('Új érdeklődő · Cívis Webstúdió', [
-     'Új érdeklődő érkezett a weboldalról.', 'Név · '+name, 'E-mail · '+email,
-     phone&&'Telefon · '+phone, 'Szolgáltatás · '+b.service,
+     'Új érdeklődő érkezett a weboldalról.',
+     'Név · '+name,
+     'E-mail · '+email,
+     phone && 'Telefon · '+phone,
+     company && 'Vállalkozás · '+company,
+     'Szolgáltatás · '+b.service,
+     'Projekt célja · '+b.goal,
+     'Tervezett indulás · '+b.timing,
+     'Kért funkciók · '+(b.features.join(', ') || 'Nincs megadva'),
+     notes && 'Üzenet:\n'+notes,
      'Megnyitás: https://'+req.headers.host+'/admin'
    ].filter(Boolean).join('\n'));
  }
