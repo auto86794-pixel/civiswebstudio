@@ -5,6 +5,27 @@ const back = document.querySelector('#wizard-back');
 const next = document.querySelector('#wizard-next');
 const submit = document.querySelector('#wizard-submit');
 let current = 0;
+try {
+  const handoff = JSON.parse(sessionStorage.getItem('cwsOnlineCheck') || 'null');
+  sessionStorage.removeItem('cwsOnlineCheck');
+  if (handoff && typeof handoff === 'object') {
+    for (const field of ['service', 'goal']) {
+      const option = [...form.querySelectorAll(`[name="${field}"]`)].find(input => input.value === handoff[field]);
+      if (option) option.checked = true;
+    }
+    const business = form.querySelector('[name="business"]');
+    if (business && typeof handoff.business === 'string') business.value = handoff.business.slice(0, 150);
+    const message = form.querySelector('[name="message"]');
+    if (message && typeof handoff.message === 'string') message.value = handoff.message.slice(0, 2500);
+    const notice = document.createElement('p');
+    notice.className = 'caption';
+    notice.setAttribute('role', 'status');
+    notice.textContent = 'Az online jelenlét-ellenőrző összefoglalóját betöltöttük a kérdőívbe. Beküldés előtt a válaszaidat még átnézheted és módosíthatod.';
+    document.querySelector('#wizard-status').after(notice);
+  }
+} catch (_) {
+  // The contact form remains usable when browser session storage is disabled.
+}
 function show(i, focus = false) {
   current = i;
   steps.forEach((step,j)=>{step.hidden=j!==i;});

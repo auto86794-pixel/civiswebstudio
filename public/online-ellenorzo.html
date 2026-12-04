@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <title>Online jelenlét-ellenőrző | Cívis Webstúdió</title>
+  <meta name="description" content="Töltsd ki a Cívis Webstúdió ingyenes, 5 perces online jelenlét-ellenőrzőjét, és kapj személyre szabott következő lépéseket.">
+  <link rel="canonical" href="https://civiswebstudio.hu/online-ellenorzo.html">
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #183c32;
+      --forest-2: #245747;
+      --cream: #f5f2e9;
+      --paper: #fffefa;
+      --ink: #1d2723;
+      --muted: #64716b;
+      --line: #dce3dc;
+      --gold: #c29653;
+      --soft-green: #e9f2eb;
+      --soft-gold: #f6f0e5;
+      --shadow: 0 18px 55px rgba(24,60,50,.09);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--ink); line-height: 1.55; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { background: var(--forest); color: white; padding: 18px 24px; }
+    .topbar-inner { max-width: 1120px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:750; letter-spacing:.01em; }
+    .brand-mark { width:34px; height:34px; border:1.5px solid rgba(255,255,255,.72); border-radius:11px; display:grid; place-items:center; color:#e4c691; font-family: Georgia,serif; font-size:22px; }
+    .brand small { display:block; font-size:11px; font-weight:500; color:#cad7ce; letter-spacing:.12em; text-transform:uppercase; margin-top:1px; }
+    .top-note { font-size:13px; color:#d5e0d8; }
+    main { max-width:1120px; margin:0 auto; padding:52px 24px 72px; }
+    .hero { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:58px; margin-bottom:38px; }
+    .eyebrow { color:var(--forest-2); text-transform:uppercase; letter-spacing:.15em; font-weight:750; font-size:11px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; color:var(--forest); font-size:clamp(38px,5vw,62px); line-height:1.04; letter-spacing:-.035em; margin:14px 0 18px; max-width:650px; }
+    .hero p { color:#53615a; font-size:17px; max-width:590px; margin:0; }
+    .hero-card { background:var(--forest); border-radius:24px; padding:30px; color:white; box-shadow:var(--shadow); position:relative; overflow:hidden; min-height:235px; }
+    .hero-card:after { content:""; position:absolute; width:210px;height:210px;border:1px solid rgba(226,198,145,.45);border-radius:50%;right:-65px;bottom:-112px;box-shadow:0 0 0 22px rgba(226,198,145,.05),0 0 0 48px rgba(226,198,145,.04); }
+    .hero-card-label { color:#e4c691; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    .hero-card strong { display:block; font: 28px/1.2 Georgia,serif; margin:15px 0 9px; max-width:330px; }
+    .hero-card p { color:#d4dfd7; font-size:14px; max-width:340px; }
+    .hero-points { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+    .hero-points span { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.12); padding:7px 10px; border-radius:999px; font-size:12px; color:#f0f3ef; }
+    .app-shell { display:grid; grid-template-columns:260px minmax(0,1fr); gap:22px; align-items:start; }
+    .sidebar { background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:23px; box-shadow:0 10px 35px rgba(24,60,50,.04); position:sticky; top:20px; }
+    .sidebar h2 { color:var(--forest); font-size:16px; margin:0 0 16px; }
+    .side-step { display:flex; gap:12px; padding:12px 0; border-top:1px solid #edf0ea; color:var(--muted); font-size:13px; }
+    .side-num { flex:none; width:25px;height:25px;border-radius:50%;background:#eef1eb;display:grid;place-items:center;font-size:11px;font-weight:800;color:#52655b; }
+    .side-step.active { color:var(--forest); font-weight:700; }
+    .side-step.active .side-num { background:var(--forest); color:white; }
+    .side-note { margin-top:18px; padding:14px; border-radius:13px; background:var(--soft-gold); color:#6f5a37; font-size:12px; }
+    .panel { background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:clamp(22px,4vw,40px); box-shadow:var(--shadow); min-height:460px; }
+    .progress-head { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:12px; color:var(--muted); font-size:12px; font-weight:650; }
+    .progress { height:6px; background:#edf0ea; border-radius:10px; overflow:hidden; margin-bottom:31px; }
+    .progress > span { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--forest-2),#92aa8c); transition:width .25s ease; }
+    .screen { display:none; }
+    .screen.active { display:block; }
+    .section-label { color:var(--forest-2); text-transform:uppercase; letter-spacing:.13em; font-size:11px; font-weight:800; }
+    h2.screen-title { color:var(--forest); font: 30px/1.15 Georgia,serif; margin:9px 0 10px; letter-spacing:-.02em; }
+    .intro { color:var(--muted); font-size:14px; margin:0 0 26px; }
+    .fields { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .field { display:flex; flex-direction:column; gap:7px; }
+    .field.full { grid-column:1/-1; }
+    label { color:#33433b; font-size:13px; font-weight:700; }
+    input, select { border:1px solid #ccd7ce; border-radius:11px; background:white; padding:13px 14px; min-height:48px; color:var(--ink); outline:none; }
+    input:focus, select:focus { border-color:var(--forest-2); box-shadow:0 0 0 3px rgba(36,87,71,.12); }
+    .help { color:#7a867f; font-size:11px; margin-top:-1px; }
+    .question-list { display:grid; gap:13px; }
+    .question { border:1px solid var(--line); border-radius:15px; padding:17px 18px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px; align-items:center; }
+    .question h3 { font-size:15px; line-height:1.35; margin:0 0 5px; color:#27362f; }
+    .question p { font-size:12px; color:var(--muted); margin:0; }
+    .choices { display:flex; gap:5px; background:#f0f2ed; padding:4px; border-radius:11px; }
+    .choice { border:0; background:transparent; color:#627067; font-size:12px; padding:8px 10px; border-radius:8px; font-weight:700; }
+    .choice[aria-pressed="true"] { background:white; color:var(--forest); box-shadow:0 2px 6px rgba(0,0,0,.08); }
+    .choice[data-value="no"][aria-pressed="true"] { color:#8a4c38; }
+    .choice[data-value="partial"][aria-pressed="true"] { color:#8a682e; }
+    .actions { display:flex; justify-content:space-between; gap:12px; margin-top:27px; align-items:center; }
+    .actions.right { justify-content:flex-end; }
+    .btn { border:1px solid transparent; border-radius:11px; padding:12px 18px; font-weight:750; font-size:13px; transition:transform .15s,background .15s; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn-primary { background:var(--forest); color:white; }
+    .btn-primary:hover { background:#235344; }
+    .btn-secondary { background:white; color:var(--forest); border-color:#cfd8d0; }
+    .btn-text { background:transparent; color:#66736c; padding-left:0; padding-right:0; }
+    .validation { color:#a3462e; font-size:12px; font-weight:650; min-height:18px; margin-top:12px; }
+    .result-head { display:flex; justify-content:space-between; gap:20px; align-items:flex-start; margin-bottom:23px; }
+    .result-stat { flex:none; width:93px;height:93px;border-radius:50%;display:grid;place-items:center;background:var(--soft-green);color:var(--forest);font-size:23px;font-weight:850;line-height:1;text-align:center; }
+    .result-stat small { display:block;font-size:9px;letter-spacing:.04em;margin-top:3px;text-transform:uppercase; }
+    .result-verdict { display:inline-flex; align-items:center; gap:8px; margin:4px 0 11px; padding:7px 10px; border-radius:999px; background:var(--soft-green); color:var(--forest); font-size:12px; font-weight:800; }
+    .result-verdict::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--forest-2); }
+    .result-verdict[data-level="start"] { background:#f7eee7; color:#7e4c35; }
+    .result-verdict[data-level="start"]::before { background:#a35b3d; }
+    .result-verdict[data-level="build"] { background:var(--soft-gold); color:#755c31; }
+    .result-verdict[data-level="build"]::before { background:#b18745; }
+    .result-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:18px; }
+    .result-box { border:1px solid var(--line); border-radius:15px; padding:19px; }
+    .result-box h3 { color:var(--forest); font-size:14px; margin:0 0 12px; }
+    .priority-list { display:grid; gap:10px; }
+    .priority { display:grid; grid-template-columns:29px 1fr; gap:10px; align-items:start; padding:11px 0; border-top:1px solid #edf0ea; }
+    .priority:first-child { border-top:0; padding-top:0; }
+    .priority-num { width:25px;height:25px;border-radius:8px;background:var(--soft-gold);color:#85622c;display:grid;place-items:center;font-size:11px;font-weight:800; }
+    .priority strong { display:block;font-size:13px;color:#2d3b34;margin-bottom:3px; }
+    .priority p { color:var(--muted);font-size:12px;margin:0; }
+    .result-summary { color:#55645c; font-size:13px; margin:0; }
+    .result-cta { margin-top:18px; background:#f2f5ef; border-radius:15px; padding:18px; }
+    .result-cta strong { display:block;color:var(--forest);font-size:14px;margin-bottom:5px; }
+    .result-cta p { margin:0;color:#58665d;font-size:12px; }
+    .service-options { display:grid; gap:9px; margin-top:13px; }
+    .service-option { display:grid; grid-template-columns:24px 1fr; gap:9px; align-items:start; padding:10px 11px; border:1px solid #dfe7dd; border-radius:11px; background:rgba(255,255,255,.72); }
+    .service-option.recommended { border-color:#9ab7a0; background:#fff; box-shadow:0 0 0 2px rgba(36,87,71,.06); }
+    .service-option span:first-child { color:var(--forest-2); font-weight:850; font-size:12px; }
+    .service-option strong { display:block; font-size:12px; color:#2d3b34; margin:0 0 2px; }
+    .service-option small { display:block; color:var(--muted); font-size:11px; line-height:1.45; }
+    .service-badge { display:inline-block; margin-bottom:5px; padding:3px 7px; border-radius:999px; background:var(--soft-green); color:var(--forest-2); font-size:9px; font-weight:800; letter-spacing:.03em; }
+    .service-footnote { margin-top:11px !important; color:#78827b !important; font-size:10px !important; }
+    .contact-cta { display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:11px 15px; border-radius:10px; background:var(--forest); color:white; text-decoration:none; font-size:12px; font-weight:750; transition:background .15s,transform .15s; }
+    .contact-cta:hover { background:#235344; transform:translateY(-1px); }
+    .contact-cta:focus-visible { outline:3px solid rgba(36,87,71,.28); outline-offset:3px; }
+    .notice { margin-top:20px; padding:13px 15px; border-radius:12px; background:#f6f4ed; color:#71664f; font-size:11px; }
+    .footer { max-width:1120px; margin:0 auto; padding:0 24px 28px; color:#758078; font-size:11px; display:flex; justify-content:space-between; gap:20px; }
+    .footer strong { color:var(--forest); }
+    @media (max-width:850px) {
+      main { padding-top:34px; }
+      .hero { grid-template-columns:1fr; gap:24px; }
+      .hero-card { min-height:190px; }
+      .app-shell { grid-template-columns:1fr; }
+      .sidebar { position:static; display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+      .sidebar h2, .side-note { grid-column:1/-1; }
+      .side-step { padding:9px 0; }
+    }
+    @media (max-width:600px) {
+      .topbar { padding:14px 17px; }
+      .topbar-inner { align-items:flex-start; }
+      .top-note { display:none; }
+      main { padding:28px 15px 45px; }
+      .hero { margin-bottom:24px; }
+      .hero p { font-size:15px; }
+      .hero-card { padding:24px; }
+      .sidebar { display:block; padding:17px; }
+      .side-step { display:none; }
+      .side-step.active { display:flex; }
+      .side-note { display:none; }
+      .panel { padding:21px 16px; min-height:unset; border-radius:18px; }
+      .fields { grid-template-columns:1fr; }
+      .field.full { grid-column:auto; }
+      .question { grid-template-columns:1fr; gap:11px; padding:15px; }
+      .choices { width:100%; }
+      .choice { flex:1; padding:9px 5px; }
+      .result-head { flex-direction:column-reverse; }
+      .result-stat { width:76px;height:76px;font-size:20px; }
+      .result-grid { grid-template-columns:1fr; }
+      .actions { flex-wrap:wrap; }
+      .actions .btn { flex:1; }
+      .footer { padding:0 15px 22px; display:block; }
+    }
+    @media print {
+      body { background:white; }
+      .topbar, .hero, .sidebar, .progress-head, .progress, .actions, .footer, #profile-screen, #questions-screen, .notice.print-hide { display:none !important; }
+      main { max-width:100%; padding:0; }
+      .app-shell { display:block; }
+      .panel { border:0; box-shadow:none; padding:0; }
+      #result-screen { display:block !important; }
+      .result-cta { border:1px solid #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><div class="brand-mark">C</div><div>Cívis Web Stúdió<small>Online jelenlét-ellenőrző</small></div></div>
+      <div class="top-note">Rövid önellenőrzés vállalkozóknak · kb. 5 perc</div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Weboldalból ügyfél</div>
+        <h1>Elég érdeklődőt hoz az online jelenléted?</h1>
+        <p>Válaszolj néhány rövid kérdésre, és kapsz egy átlátható képet arról, mi működik, és mi legyen a következő javítás.</p>
+      </div>
+      <aside class="hero-card">
+        <div class="hero-card-label">Nem technikai audit</div>
+        <strong>Gyakorlati következő lépések, érthetően.</strong>
+        <p>Az ellenőrző az online jelenlét és az érdeklődőkezelés alapjaira kérdez rá. Nem ígér látogatót vagy ügyfelet.</p>
+        <div class="hero-points"><span>5 perc</span><span>7 ellenőrzési pont</span><span>3 javasolt teendő</span></div>
+      </aside>
+    </section>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Az ellenőrzés lépései">
+        <h2>Az ellenőrzés menete</h2>
+        <div class="side-step active" data-side="0"><span class="side-num">1</span><span>Vállalkozás adatai</span></div>
+        <div class="side-step" data-side="1"><span class="side-num">2</span><span>Online alapok</span></div>
+        <div class="side-step" data-side="2"><span class="side-num">3</span><span>Eredmény és teendők</span></div>
+        <div class="side-note">A válaszaidat nem küldjük el automatikusan. Az összefoglaló csak akkor kerül az űrlapba, ha a kapcsolatfelvétel gombra kattintasz.</div>
+      </aside>
+
+      <section class="panel" aria-live="polite">
+        <div class="progress-head"><span id="step-caption">1. lépés / 3</span><span id="step-hint">Alapadatok</span></div>
+        <div class="progress"><span id="progress-fill"></span></div>
+
+        <section class="screen active" id="profile-screen">
+          <div class="section-label">Kezdjük az alapokkal</div>
+          <h2 class="screen-title">Melyik vállalkozás online jelenlétét nézzük át?</h2>
+          <p class="intro">Ezek az adatok segítenek személyre szabni a javaslatokat. A kapcsolatfelvételi űrlapba csak akkor kerülnek át, ha a végén a gombra kattintasz.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="company">Vállalkozás neve</label>
+              <input id="company" autocomplete="organization" placeholder="Például: Minta Szolgáltató">
+            </div>
+            <div class="field">
+              <label for="website">Weboldal címe</label>
+              <input id="website" type="url" inputmode="url" placeholder="https://pelda.hu">
+              <span class="help">Ha még nincs weboldalad, hagyd üresen.</span>
+            </div>
+            <div class="field">
+              <label for="sector">Mivel foglalkozik a vállalkozás?</label>
+              <select id="sector">
+                <option value="">Válassz egy kategóriát</option>
+                <option>Helyi szolgáltatás</option>
+                <option>Szakipar / felújítás</option>
+                <option>Tanácsadás / szakértői szolgáltatás</option>
+                <option>Egészség / szépség / jóllét</option>
+                <option>Webshop / kereskedelem</option>
+                <option>Egyéb</option>
+              </select>
+              <span class="help">A válaszok alapján a javaslatok is változnak.</span>
+            </div>
+            <div class="field">
+              <label for="area">Hol dolgozik?</label>
+              <input id="area" placeholder="Település vagy kiszolgált terület">
+            </div>
+            <div class="field full">
+              <label for="goal">Mi a legfontosabb online cél most?</label>
+              <select id="goal">
+                <option value="">Válassz egy célt</option>
+                <option>Több ajánlatkérés</option>
+                <option>Több telefonhívás</option>
+                <option>Több időpontfoglalás</option>
+                <option>Több webshopos vásárlás</option>
+                <option>Jobban érteni, mi működik</option>
+              </select>
+            </div>
+          </div>
+          <div class="validation" id="profile-error" role="alert"></div>
+          <div class="actions right"><button class="btn btn-primary" id="to-questions">Folytatás <span aria-hidden="true">→</span></button></div>
+        </section>
+
+        <section class="screen" id="questions-screen">
+          <div class="section-label">Gyors önellenőrzés</div>
+          <h2 class="screen-title">Mi van már rendben?</h2>
+          <p class="intro">Jelöld azt, ami most igaz a vállalkozásodra. Ha valamiben nem vagy biztos, válaszd a „Nem tudom” lehetőséget; ezt ellenőrizendő pontként kezeljük.</p>
+          <div class="question-list" id="question-list"></div>
+          <div class="validation" id="question-error" role="alert"></div>
+          <div class="actions">
+            <button class="btn btn-secondary" id="back-profile">← Vissza</button>
+            <button class="btn btn-primary" id="show-results">Mutasd az eredményt <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="screen" id="result-screen">
+          <div class="result-head">
+            <div>
+              <div class="section-label">A te online jelenléted</div>
+              <h2 class="screen-title" id="result-title">Eredmény és következő lépések</h2>
+              <p class="intro" id="result-subtitle"></p>
+              <p class="result-verdict" id="result-verdict"></p>
+            </div>
+            <div class="result-stat"><div><span id="score-value">0/7</span><small id="score-caption">alap rendben</small></div></div>
+          </div>
+          <div class="result-grid">
+            <div class="result-box">
+              <h3 id="priority-heading">A javasolt következő lépések</h3>
+              <div class="priority-list" id="priority-list"></div>
+            </div>
+            <div class="result-box">
+              <h3>Rövid összefoglaló</h3>
+              <p class="result-summary" id="result-summary"></p>
+              <div class="result-cta">
+                <strong>A javaslatok megvalósításában is lehet segítséget kérni.</strong>
+                <p id="service-guidance">A válaszaid alapján megjelöljük, melyik támogatási terület lehet a leghasznosabb.</p>
+                <div class="service-options">
+                  <div class="service-option" data-service="website"><span>01</span><div><span class="service-badge" hidden>Illik a válaszaidhoz</span><strong>Weboldal és ajánlatkérés rendbetétele</strong><small>Fő üzenet, kapcsolatfelvételi út és űrlap átnézése, javítása.</small></div></div>
+                  <div class="service-option" data-service="visibility"><span>02</span><div><span class="service-badge" hidden>Illik a válaszaidhoz</span><strong>Helyi láthatóság és bizalom</strong><small>Google Cégprofil, helyi tartalom, referenciák és ügyfélvélemények áttekintése.</small></div></div>
+                  <div class="service-option" data-service="measurement"><span>03</span><div><span class="service-badge" hidden>Illik a válaszaidhoz</span><strong>Mérési alapok beállítása</strong><small>Űrlap- és telefonkattintás-mérés, hogy látható legyen, honnan érkeznek a megkeresések.</small></div></div>
+                  <div class="service-option" data-service="followup"><span>04</span><div><span class="service-badge" hidden>Illik a válaszaidhoz</span><strong>Érdeklődők követése</strong><small>Egyszerű nyilvántartás és utánkövetési folyamat kialakítása, hogy ne vesszenek el a megkeresések.</small></div></div>
+                </div>
+                <p class="service-footnote">A pontos feladat és díj a vállalkozás igényeinek átbeszélése után határozható meg.</p>
+                <a class="contact-cta" id="contact-cta" href="mailto:infociviswebstudio@gmail.com?subject=Besz%C3%A9lj%C3%BCnk%20a%20projektemr%C5%91l">Beszéljünk a projektedről <span aria-hidden="true">→</span></a>
+                <p class="service-footnote">A gomb a kapcsolatfelvételi űrlaphoz visz. Az összefoglalót ott átnézheted és módosíthatod, mielőtt elküldöd.</p>
+              </div>
+            </div>
+          </div>
+          <div class="notice">Ez a riport az általad megadott válaszok alapján készült. Nem automatikus weboldal- vagy SEO-audit, és nem garantál üzleti eredményt.</div>
+          <div class="actions print-hide">
+            <button class="btn btn-secondary" id="edit-answers">← Válaszaim módosítása</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-secondary" id="restart">Új ellenőrzés</button>
+              <button class="btn btn-primary" id="print-report">Nyomtatás / Mentés PDF-ként</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+  <footer class="footer"><span><strong>Cívis Webstúdió</strong> · online jelenlét-ellenőrző</span><span>Önellenőrzés · útmutatás · választható megvalósítás</span></footer>
+
+  <script>
+    const checks = [
+      { id:"offer", title:"Az oldal első pillantásra elmondja, mit kínálsz és kinek.", detail:"A látogató rögtön érti a szolgáltatást, a célterületet és azt, miért téged keressen.", priority:1,
+        action:"Pontosítsd a főcímet és az első bekezdést: szolgáltatás, célcsoport, működési terület.", why:"Ha a látogató nem érti gyorsan, miben segítesz, könnyen továbblép." },
+      { id:"contact", title:"A kapcsolatfelvétel mobilon is könnyen megtalálható.", detail:"A telefonszám, ajánlatkérő gomb vagy időpontfoglalás jól látható, nem kell keresgélni.", priority:2,
+        action:"Tegyél jól látható kapcsolatfelvételi gombot a nyitóoldalra és a szolgáltatási oldalakra.", why:"A mobilról érkező látogatónak kevés lépésből el kell jutnia a kapcsolatfelvételig." },
+      { id:"form", title:"Az ajánlatkérő űrlap működik és csak a szükséges adatokat kéri.", detail:"Az űrlap elküldhető telefonról is, és egyértelmű visszajelzést ad a beküldés után.", priority:3,
+        action:"Próbáld ki az űrlapot telefonról, és ellenőrizd, hogy megérkezik-e a beküldésről szóló értesítés.", why:"A hibás űrlap úgy veszíthet megkeresést, hogy a látogató erről nem tud szólni." },
+      { id:"local", title:"A Google Cégprofil adatai frissek és egyeznek a weboldallal.", detail:"A szolgáltatás, telefonszám, nyitvatartás és működési terület naprakész.", priority:4,
+        action:"Nézd át a Cégprofil kategóriáit, szolgáltatásait, elérhetőségeit és friss képeit.", why:"A helyi keresésekből érkező érdeklődők gyakran a Cégprofilon találkoznak először a vállalkozással." },
+      { id:"trust", title:"Vannak friss referenciák, értékelések vagy munkapéldák.", detail:"A látogató látja, milyen munkát végzel és mire számíthat tőled.", priority:5,
+        action:"Mutass be néhány friss munkát vagy kérj visszajelzést korábbi ügyfelektől.", why:"A valós referenciák segítenek a látogatónak bizalmat szerezni, mielőtt kapcsolatba lép." },
+      { id:"tracking", title:"Tudod mérni, melyik csatornából jönnek a megkeresések.", detail:"Legalább az űrlapbeküldések és a kattintható telefonszámok követése be van állítva.", priority:6,
+        action:"Állíts be mérést az űrlapbeküldésekre és a telefonhívás gombjára, hogy lásd, honnan érkeznek az érdeklődők.", why:"Mérés nélkül nehéz megítélni, melyik online felületre érdemes időt és pénzt fordítani." },
+      { id:"followup", title:"Van rendszered az érdeklődők visszahívására és utánkövetésére.", detail:"Rögzíted, kit kell visszahívni, kinek ment ajánlat, és mi a következő teendő.", priority:7,
+        action:"Vezess egyszerű érdeklődőlistát státusszal és következő teendővel; az ajánlat után jelölj be visszajelzési időpontot.", why:"A következetes utánkövetés segít, hogy a megkeresések ne vesszenek el a napi munkában." }
+    ];
+    const sectorVariants = {
+      "Helyi szolgáltatás": {
+        offer:{title:"Egyértelmű, milyen szolgáltatást és melyik területen vállalsz.",detail:"A látogató rögtön látja, miben segítesz és mely településeken dolgozol.",action:"Írd ki a fő szolgáltatásodat és a kiszolgált településeket a nyitóoldalra.",why:"A helyi érdeklődő gyorsan eldöntheti, hogy a szolgáltatásod és a működési területed megfelel-e neki."},
+        contact:{title:"Telefonon vagy ajánlatkérőn keresztül könnyű elérni téged.",detail:"Mobilon is jól látható a hívás vagy kapcsolatfelvétel gomb.",action:"Tegyél jól látható, mobilon egy érintéssel használható hívás- és ajánlatkérő gombot az oldalra.",why:"A helyi ügyfél gyakran gyorsan szeretne érdeklődni vagy időpontot egyeztetni."},
+        form:{title:"Az ajánlatkérő űrlap az első egyeztetéshez szükséges adatokat kéri.",detail:"A látogató meg tudja adni, milyen szolgáltatásra és hol van szüksége.",action:"Kérdezd meg az űrlapon a szolgáltatás típusát és a települést, de csak a valóban szükséges adatokat kérd.",why:"A megfelelő információ segít gyorsabban és pontosabban válaszolni."}
+      },
+      "Szakipar / felújítás": {
+        offer:{title:"Az oldal világosan bemutatja, milyen munkákat vállalsz és hol.",detail:"A látogató érti a vállalt munkatípusokat, a működési területet és a következő lépést.",action:"Sorold fel a fő munkatípusokat, a kiszolgált területet és az ajánlatkérés menetét.",why:"A pontos tájékoztatás csökkenti a nem megfelelő megkereséseket és segíti az ajánlatkérést."},
+        contact:{title:"Könnyű fotókkal vagy leírással ajánlatot kérni.",detail:"A kapcsolatfelvétel mobilon is egyszerű, a látogató tudja, mit küldjön el.",action:"Tedd egyértelművé, hogyan kérhető ajánlat; engedd meg, hogy a látogató röviden leírja a munkát vagy képeket küldjön.",why:"A munka jellegéről kapott első információ gyorsíthatja az egyeztetést."},
+        trust:{title:"Láthatók korábbi munkáid és valódi ügyfélvélemények.",detail:"A fotók és rövid esettanulmányok megmutatják a munka minőségét és típusát.",action:"Mutass be néhány saját, engedéllyel közzétett munkát előtte-utána képekkel és rövid leírással.",why:"A konkrét munkapéldák segítenek az érdeklődőnek felmérni, illik-e hozzá a tapasztalatod."}
+      },
+      "Tanácsadás / szakértői szolgáltatás": {
+        offer:{title:"Egyértelmű, kinek és milyen problémában segítesz.",detail:"A leírás a célcsoportot, a megoldandó helyzetet és a közös munka formáját is tisztázza.",action:"Fogalmazd meg, kinek segítesz, milyen helyzetben, és mi az első lépés a közös munkához.",why:"A konkrét megfogalmazás segít a megfelelő ügyfeleknek felismerni, hogy nekik szól az ajánlatod."},
+        contact:{title:"Egyszerű első egyeztetést vagy konzultációt kérni.",detail:"Jól látható a kapcsolatfelvételi vagy időpontfoglalási lehetőség.",action:"Kínálj egy egyértelmű első lépést: rövid egyeztetést, konzultációt vagy ajánlatkérést.",why:"A látogató könnyebben lép kapcsolatba, ha tudja, mire számíthat az első beszélgetésen."},
+        trust:{title:"A szakmai tapasztalatodat példák és ügyfélvisszajelzések támasztják alá.",detail:"Bemutatod a releváns tapasztalatot, eredményeket és az ügyfelek visszajelzéseit.",action:"Mutass be 2–3 rövid, valós esettanulmányt: kiinduló helyzet, elvégzett munka, elért eredmény.",why:"A konkrét példák kézzelfoghatóbbá teszik a szakértői szolgáltatást."}
+      },
+      "Egészség / szépség / jóllét": {
+        offer:{title:"A szolgáltatások, árak és a célközönség könnyen áttekinthetők.",detail:"A látogató megtalálja, milyen kezelés vagy szolgáltatás érhető el, és milyen feltételekkel.",action:"Rendezd áttekinthető listába a szolgáltatásokat, árakat, időtartamot és a fontos tudnivalókat.",why:"A világos tájékoztatás segít eldönteni, melyik szolgáltatás és időpont megfelelő."},
+        contact:{title:"Időpontot foglalni vagy telefonon érdeklődni egyszerű.",detail:"Mobilon is könnyen elérhető a foglalás, a hívás vagy az üzenetküldés.",action:"Tegyél jól látható időpontfoglalási gombot az oldalra, és jelenítsd meg a telefonszámot is.",why:"A rövid és egyértelmű foglalási út csökkenti a félbehagyott érdeklődéseket."},
+        form:{title:"A foglalási folyamat kevés, szükséges adatot kér.",detail:"A vendég gyorsan kiválaszthatja a szolgáltatást és jelezheti az időpontigényét.",action:"Próbáld végig mobilon a foglalást, és távolítsd el azokat a mezőket, amelyek nem kellenek az egyeztetéshez.",why:"A fölösleges lépések megnehezíthetik a foglalást."},
+        trust:{title:"Friss értékelések és a szolgáltatást bemutató képek segítik a döntést.",detail:"Az érdeklődő valós véleményeket és engedéllyel közzétett munkapéldákat talál.",action:"Kérj visszajelzést elégedett vendégektől, és csak hozzájárulással tegyél közzé személyes vagy előtte-utána képeket.",why:"A hiteles visszajelzés és a megfelelően kezelt képi referencia bizalmat építhet."}
+      },
+      "Webshop / kereskedelem": {
+        offer:{title:"A termékoldal gyorsan bemutatja a terméket és annak előnyeit.",detail:"A vevő megtalálja a fontos tulajdonságokat, árat és a rendeléshez szükséges információkat.",action:"Egészítsd ki a kiemelt termékoldalakat jó képekkel, pontos leírással, árral és egyértelmű vásárlási gombbal.",why:"A hiányos termékinformáció bizonytalanságot okozhat vásárlás előtt."},
+        contact:{title:"A vásárló könnyen megtalálja a kosárba teszem és vásárlás gombot.",detail:"A következő lépés jól látható mobilon és asztali gépen is.",action:"Ellenőrizd a termékoldalon és a kosárban a vásárlási gombok helyét és érthető feliratát.",why:"A vevőnek egyértelműen látnia kell, hogyan tudja megrendelni a terméket."},
+        form:{title:"A pénztárfolyamat egyszerű, és nem kér fölösleges adatokat.",detail:"A rendelés mobilon is végigvihető, a költségek és szállítási feltételek időben kiderülnek.",action:"Végezz próbarendelést telefonról is, és figyeld meg, hol kell adatot megadni vagy döntést hozni.",why:"A hosszú vagy meglepetésköltségeket tartalmazó pénztárfolyamat vásárlásmegszakításhoz vezethet."},
+        local:{title:"A szállítási, fizetési, csere- és visszaküldési feltételek könnyen megtalálhatók.",detail:"A vásárló még rendelés előtt látja a várható költségeket és határidőket.",action:"Tedd jól láthatóvá a szállítási díjakat, a fizetési módokat és a visszaküldés feltételeit.",why:"A vásárlás előtti bizonytalanság csökkentése segítheti a döntést."},
+        trust:{title:"A termékek mellett hiteles vásárlói értékelések is segítik a döntést.",detail:"A vélemények valós vásárlóktól származnak és a termékhez kapcsolódnak.",action:"Kérj vásárlás után visszajelzést, és jelenítsd meg a véleményeket az érintett termékoldalakon.",why:"Más vásárlók tapasztalata hasznos támpont lehet a termékválasztásban."},
+        tracking:{title:"Látod, mely termékeket nézik meg, teszik kosárba és vásárolják meg.",detail:"A mérések a termékmegtekintéstől a sikeres rendelésig követik a fontos lépéseket.",action:"Ellenőrizd, hogy a termékmegtekintés, kosárba helyezés és vásárlás eseményei mérhetők-e.",why:"A teljes vásárlási út mérése megmutatja, hol akadnak el a vevők."},
+        followup:{title:"A vevő megkapja a rendelés visszaigazolását, és a félbehagyott kosár sem vész el.",detail:"A rendelési státuszról szóló tájékoztatás és az utánkövetés átlátható.",action:"Nézd át a rendelési e-maileket, és mérd fel, van-e adatvédelmi és jogi szempontból megfelelő kosáremlékeztető folyamat.",why:"A világos rendelési tájékoztatás javítja a vásárlás utáni élményt; az emlékeztető csak megfelelő hozzájárulással használható."}
+      }
+    };
+    const goalActions = {
+      "Több ajánlatkérés": {contact:{action:"Tegyél jól látható ajánlatkérő gombot az oldalra, és mondd el, milyen adatokat küldjön el az érdeklődő."},form:{action:"Rövidítsd az ajánlatkérő űrlapot a szükséges mezőkre, és adj egyértelmű visszajelzést beküldés után."}},
+      "Több telefonhívás": {contact:{action:"Tedd a telefonszámot jól láthatóvá és mobilon egy érintéssel hívhatóvá."}},
+      "Több időpontfoglalás": {contact:{action:"Tegyél jól látható időpontfoglalási gombot az oldalra, és írd le, mi történik a foglalás után."},form:{action:"Próbáld végig a foglalást telefonról, és tartsd meg csak az egyeztetéshez szükséges mezőket."}},
+      "Több webshopos vásárlás": {contact:{action:"Tedd egyértelművé a termékoldalakon a vásárlási gombot és a következő lépést."},form:{action:"Végezz próbarendelést mobilról, és egyszerűsítsd az esetleg nehézkes pénztárlépéseket."}},
+      "Jobban érteni, mi működik": {tracking:{action:"Állíts be mérést a fő célodra: ajánlatkérésre, hívásra, foglalásra vagy webshopnál vásárlásra."}}
+    };
+    function getActiveChecks() {
+      const sector = document.getElementById("sector").value;
+      const goal = document.getElementById("goal").value;
+      const sectorCopy = sectorVariants[sector] || {};
+      const goalCopy = goalActions[goal] || {};
+      return checks.map(check => ({...check,...(sectorCopy[check.id] || {}),...(goalCopy[check.id] || {})}));
+    }
+    function updateGoalOptions() {
+      const sector = document.getElementById("sector").value;
+      const goal = document.getElementById("goal");
+      const ecommerceGoal = Array.from(goal.options).find(option => option.value === "Több webshopos vásárlás");
+      if (!ecommerceGoal) return;
+      ecommerceGoal.hidden = sector !== "Webshop / kereskedelem";
+      if (ecommerceGoal.hidden && goal.value === ecommerceGoal.value) goal.value = "";
+    }
+    const answers = {};
+    const steps = ["profile-screen","questions-screen","result-screen"];
+    const progressFill = document.getElementById("progress-fill");
+    const caption = document.getElementById("step-caption");
+    const hint = document.getElementById("step-hint");
+    const hints = ["Alapadatok","Online alapok","Eredmény"];
+    let current = 0;
+
+    function setScreen(index) {
+      current = index;
+      steps.forEach((id, i) => document.getElementById(id).classList.toggle("active", i === index));
+      document.querySelectorAll(".side-step").forEach(el => el.classList.toggle("active", Number(el.dataset.side) === index));
+      caption.textContent = `${index + 1}. lépés / 3`;
+      hint.textContent = hints[index];
+      progressFill.style.width = `${((index + 1) / 3) * 100}%`;
+      document.querySelector(".panel").scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById("question-list");
+      list.innerHTML = getActiveChecks().map((q, index) => `
+        <article class="question">
+          <div><h3>${index + 1}. ${q.title}</h3><p>${q.detail}</p></div>
+          <div class="choices" role="group" aria-label="${q.title}">
+            ${[["yes","Igen"],["partial","Részben"],["no","Nem"],["unknown","Nem tudom"]].map(([value,label]) => `<button class="choice" type="button" data-question="${q.id}" data-value="${value}" aria-pressed="${answers[q.id] === value}">${label}</button>`).join("")}
+          </div>
+        </article>`).join("");
+      list.querySelectorAll(".choice").forEach(button => button.addEventListener("click", () => {
+        answers[button.dataset.question] = button.dataset.value;
+        list.querySelectorAll(`[data-question="${button.dataset.question}"]`).forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        document.getElementById("question-error").textContent = "";
+      }));
+    }
+
+    function createResults() {
+      const activeChecks = getActiveChecks();
+      const values = {yes:3, partial:2, no:1, unknown:0};
+      const complete = activeChecks.filter(q => answers[q.id] === "yes").length;
+      const answeredUnknown = activeChecks.filter(q => answers[q.id] === "unknown").length;
+      const needs = activeChecks.filter(q => answers[q.id] !== "yes").sort((a,b) => {
+        const av = values[answers[a.id]], bv = values[answers[b.id]];
+        return av - bv || a.priority - b.priority;
+      }).slice(0,3);
+      const company = document.getElementById("company").value.trim();
+      const area = document.getElementById("area").value.trim();
+      const sector = document.getElementById("sector").value;
+      document.getElementById("result-title").textContent = company ? `${company} online alapjai` : "Online alapjaid";
+      document.getElementById("result-subtitle").textContent = [sector, area, document.getElementById("goal").value].filter(Boolean).join(" · ");
+      document.getElementById("score-value").textContent = `${complete}/7`;
+      document.getElementById("score-caption").textContent = answeredUnknown ? "biztosan rendben" : "alap rendben";
+      const verdict = document.getElementById("result-verdict");
+      if (answeredUnknown >= 3) {
+        verdict.textContent = "Előbb ellenőrizd a bizonytalan pontokat";
+        verdict.dataset.level = "build";
+      } else if (complete <= 2) {
+        verdict.textContent = "Kezdd az alapokkal";
+        verdict.dataset.level = "start";
+      } else if (complete <= 5) {
+        verdict.textContent = "Van mire építeni";
+        verdict.dataset.level = "build";
+      } else {
+        verdict.textContent = "Erős online alapok";
+        verdict.dataset.level = "strong";
+      }
+      const answeredNo = activeChecks.filter(q => answers[q.id] === "no").length;
+      const answeredPartial = activeChecks.filter(q => answers[q.id] === "partial").length;
+      let summary = `A hét ellenőrzési pontból ${complete} teljesül a válaszaid alapján.`;
+      if (answeredNo) summary += ` ${answeredNo} területen jelöltél „nem” választ`;
+      if (answeredPartial) summary += `${answeredNo ? ", és " : " "}${answeredPartial} területen „részben” választ`;
+      if (answeredUnknown) summary += `${answeredNo || answeredPartial ? ". " : " "}${answeredUnknown} területet érdemes még ellenőrizned, mert nem tudtad biztosan megítélni`;
+      summary += ". A javaslatok önértékelésen alapulnak; kezdd azzal, amelyik a legtöbb megkeresést segítheti.";
+      document.getElementById("result-summary").textContent = summary;
+      const priorityList = document.getElementById("priority-list");
+      document.getElementById("priority-heading").textContent = needs.length === 1 ? "A javasolt következő lépés" : "A javasolt következő lépések";
+      priorityList.innerHTML = needs.length ? needs.map((q,i) => {
+        const action = answers[q.id] === "unknown" ? `Ellenőrizd ezt a pontot: ${q.title}` : q.action;
+        const why = answers[q.id] === "unknown" ? "Ha utánanézel, kiderül, hogy szükséges-e fejlesztés, vagy már megfelelően működik." : q.why;
+        return `<div class="priority"><div class="priority-num">${i+1}</div><div><strong>${action}</strong><p>${why}</p></div></div>`;
+      }).join("") : `
+        <div class="priority"><div class="priority-num">✓</div><div><strong>Jó alapokkal indulsz.</strong><p>Érdemes egy hónap múlva újra végigmenni a kérdéseken, és közben figyelni, honnan jönnek a megkeresések.</p></div></div>`;
+      if (!needs.length) document.getElementById("priority-heading").textContent = "Hogyan tartsd meg a jó alapokat?";
+      const serviceByCheck = {offer:"website",contact:"website",form:"website",local:"visibility",trust:"visibility",tracking:"measurement",followup:"followup"};
+      const recommendedServices = new Set(activeChecks
+        .filter(q => answers[q.id] === "no" || answers[q.id] === "partial")
+        .map(q => serviceByCheck[q.id]));
+      document.querySelectorAll(".service-option").forEach(option => {
+        const recommended = recommendedServices.has(option.dataset.service);
+        option.classList.toggle("recommended", recommended);
+        option.querySelector(".service-badge").hidden = !recommended;
+      });
+      const serviceGuidance = document.getElementById("service-guidance");
+      serviceGuidance.textContent = recommendedServices.size
+        ? "A válaszaid alapján ezek a támogatási területek illeszkednek leginkább a következő lépésekhez:"
+        : answeredUnknown
+          ? "Először ellenőrizd a bizonytalan pontokat; utána pontosabban látszik, milyen segítség lehet hasznos."
+          : "Most nem jelöltél egyértelmű fejlesztési igényt. Ha később kérdésed lesz, szívesen átbeszéljük.";
+      const selectedGoal = document.getElementById("goal").value;
+      const formGoal = ["Több ajánlatkérés","Több telefonhívás","Több időpontfoglalás","Több webshopos vásárlás"].includes(selectedGoal)
+        ? "Új ügyfelek szerzése"
+        : selectedGoal === "Jobban érteni, mi működik"
+          ? "Munkafolyamatok digitalizálása"
+          : "Online jelenlét kialakítása";
+      const formService = recommendedServices.has("website") || recommendedServices.has("visibility")
+        ? "Meglévő weboldal megújítása"
+        : recommendedServices.has("followup")
+          ? "Egyedi webapp"
+          : "Még nem tudom";
+      const reportBody = [
+        "Az online jelenlét-ellenőrző összefoglalója:",
+        `Ellenőrzési eredmény: ${complete}/7 pontot jelöltem rendben.`,
+        sector && `Tevékenység: ${sector}`,
+        area && `Működési terület: ${area}`,
+        document.getElementById("website").value.trim() && `Weboldal: ${document.getElementById("website").value.trim()}`,
+        selectedGoal && `Kitűzött online cél: ${selectedGoal}`,
+        "",
+        "Javasolt következő lépések:",
+        ...(needs.length ? needs.map((q, index) => `${index + 1}. ${answers[q.id] === "unknown" ? `Ellenőrizd ezt a pontot: ${q.title}` : q.action}`) : ["Jó alapokkal indulok; a mérési és utánkövetési lehetőségekről szeretnék egyeztetni."])
+      ].filter(Boolean).join("\n");
+      handoffData = {
+        service: formService,
+        goal: formGoal,
+        business: document.getElementById("company").value.trim().slice(0,150),
+        message: reportBody.slice(0,2500)
+      };
+    }
+
+    let handoffData = null;
+    document.getElementById("contact-cta").addEventListener("click", event => {
+      event.preventDefault();
+      try {
+        if (handoffData) sessionStorage.setItem("cwsOnlineCheck", JSON.stringify(handoffData));
+      } catch (_) {
+        // The form still opens if browser session storage is unavailable.
+      }
+      window.location.assign("/#kapcsolat");
+    });
+
+    document.getElementById("to-questions").addEventListener("click", () => {
+      const website = document.getElementById("website").value.trim();
+      const error = document.getElementById("profile-error");
+      if (website && !/^https?:\/\//i.test(website)) {
+        error.textContent = "A weboldal címét https:// vagy http:// előtaggal add meg.";
+        document.getElementById("website").focus();
+        return;
+      }
+      error.textContent = "";
+      renderQuestions();
+      setScreen(1);
+    });
+    document.getElementById("back-profile").addEventListener("click", () => setScreen(0));
+    document.getElementById("show-results").addEventListener("click", () => {
+      const missing = getActiveChecks().filter(q => !answers[q.id]);
+      if (missing.length) {
+        document.getElementById("question-error").textContent = `Még ${missing.length} kérdésre válaszolj, hogy elkészülhessen az összefoglaló.`;
+        document.querySelector(`[data-question="${missing[0].id}"]`).focus();
+        return;
+      }
+      createResults();
+      setScreen(2);
+    });
+    document.getElementById("edit-answers").addEventListener("click", () => setScreen(1));
+    document.getElementById("restart").addEventListener("click", () => {
+      Object.keys(answers).forEach(key => delete answers[key]);
+      document.getElementById("company").value = "";
+      document.getElementById("website").value = "";
+      document.getElementById("sector").value = "";
+      document.getElementById("area").value = "";
+      document.getElementById("goal").value = "";
+      updateGoalOptions();
+      renderQuestions();
+      setScreen(0);
+    });
+    document.getElementById("sector").addEventListener("change", () => {
+      updateGoalOptions();
+      Object.keys(answers).forEach(key => delete answers[key]);
+      renderQuestions();
+    });
+    document.getElementById("print-report").addEventListener("click", () => window.print());
+    updateGoalOptions();
+    setScreen(0);
+  </script>
+</body>
+</html>
