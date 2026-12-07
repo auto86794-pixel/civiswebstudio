@@ -115,3 +115,27 @@ h1{font-size:clamp(2rem,3.05vw,3.45rem);line-height:1.1;letter-spacing:-.05em;fo
 .hero h1{max-width:22ch}
 #munkaim{margin-top:clamp(1.5rem,4vw,3rem)}
 @media(max-width:700px){.hero-copy{max-width:100%}}
+
+/* Weboldalkészítési szolgáltatási oldal */
+.hero-copy .seo-kicker:first-child{margin:0 0 .6rem;color:var(--green)}
+.hero-copy .hero-reference{font-size:.95rem;margin-top:.85rem}
+.service-intro{padding-top:1.2rem}
+.service-back{font-size:.95rem;font-weight:650}
+.service-hero{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:center;gap:clamp(1.7rem,5vw,5rem);padding:clamp(1.3rem,4vw,4rem);margin-top:1rem;background:#edf0e7;border:1px solid var(--line);border-radius:1.25rem}
+.service-hero h1{max-width:23ch;overflow-wrap:anywhere}
+.service-kicker{color:var(--green);font-weight:750;margin-bottom:.6rem;font-size:.95rem}
+.service-lead{font-size:clamp(1.06rem,1.45vw,1.28rem);margin-top:1rem;max-width:60ch}
+.service-summary{background:#fdfbf6;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,2rem)}
+.service-summary ul,.service-split ul{padding-left:1.25rem;margin:.75rem 0 0}
+.service-summary li+li,.service-split li+li{margin-top:.45rem}
+.service-block{margin-top:clamp(2rem,5vw,4.2rem);scroll-margin-top:1rem}
+.service-block h2,.service-summary h2{line-height:1.15}
+.service-block p{margin-top:.7rem;max-width:75ch}
+.service-cards,.service-split{display:grid;gap:1rem}
+.service-cards{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1rem}
+.service-split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-cards article,.service-split article{background:#fdfbf6;border:1px solid var(--line);border-radius:.9rem;padding:clamp(1rem,2.4vw,1.7rem)}
+.service-example{border-top:1px solid var(--line);padding-top:1.4rem}
+.service-note{font-size:.95rem}
+.service-next{background:#edf0e7;border-radius:1rem;padding:clamp(1rem,3vw,2.5rem)}
+@media(max-width:760px){.service-hero,.service-cards,.service-split{grid-template-columns:1fr}}
