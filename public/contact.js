@@ -5,6 +5,7 @@ const back = document.querySelector('#wizard-back');
 const next = document.querySelector('#wizard-next');
 const submit = document.querySelector('#wizard-submit');
 let current = 0;
+let fromOnlineChecker = false;
 try {
   const handoff = JSON.parse(sessionStorage.getItem('cwsOnlineCheck') || 'null');
   sessionStorage.removeItem('cwsOnlineCheck');
@@ -22,6 +23,11 @@ try {
     notice.setAttribute('role', 'status');
     notice.textContent = 'Az online jelenlét-ellenőrző összefoglalóját betöltöttük a kérdőívbe. Beküldés előtt a válaszaidat még átnézheted és módosíthatod.';
     document.querySelector('#wizard-status').after(notice);
+    fromOnlineChecker = true;
+    fetch('/api/funnel', {
+      method:'POST', credentials:'omit', referrerPolicy:'no-referrer', keepalive:true,
+      headers:{'Content-Type':'application/json'}, body:JSON.stringify({event:'project_open'})
+    }).catch(() => {});
   }
 } catch (_) {
   // The contact form remains usable when browser session storage is disabled.
@@ -47,6 +53,7 @@ form.addEventListener('submit',async e=>{
  const features=[...form.querySelectorAll('[name="feature_option"]:checked')].map(x=>x.value);
  document.querySelector('#wizard-features').value=features.join(', ')||'Nincs megadva';
  const data=Object.fromEntries(new FormData(form));data.features=features;data.id=requestId||(requestId=crypto.randomUUID());
+ if(fromOnlineChecker)data.source='online_checker';
  sending=true;submit.disabled=true;back.disabled=true;feedback.textContent='Mentés folyamatban…';
  try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'A mentés nem sikerült.');location.assign('/koszonjuk.html');}
  catch(err){feedback.textContent=err.message||'Kapcsolati hiba. Próbáld újra.';sending=false;submit.disabled=false;back.disabled=false;}

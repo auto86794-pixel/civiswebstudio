@@ -507,6 +507,15 @@
     }
 
     let handoffData = null;
+    let resultCounted = false;
+    function countResultView() {
+      if (resultCounted) return;
+      resultCounted = true;
+      fetch('/api/funnel', {
+        method:'POST', credentials:'omit', referrerPolicy:'no-referrer', keepalive:true,
+        headers:{'Content-Type':'application/json'}, body:JSON.stringify({event:'result_view'})
+      }).catch(() => {});
+    }
     document.getElementById("contact-cta").addEventListener("click", event => {
       event.preventDefault();
       try {
@@ -539,6 +548,7 @@
       }
       createResults();
       setScreen(2);
+      countResultView();
     });
     document.getElementById("edit-answers").addEventListener("click", () => setScreen(1));
     document.getElementById("restart").addEventListener("click", () => {
