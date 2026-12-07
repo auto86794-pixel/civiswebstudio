@@ -176,3 +176,10 @@ h1{font-size:clamp(2rem,3.05vw,3.45rem);line-height:1.1;letter-spacing:-.05em;fo
 .scan-case-frame img{display:block;position:absolute;left:0;top:-39.49%;width:100%;height:auto;max-width:none}
 .scan-case-photo figcaption{font-size:.84rem;line-height:1.4;margin-top:.85rem}
 @media(max-width:760px){.scan-case-preview{grid-template-columns:1fr}.scan-case-photo{width:min(100%,17.5rem)}}
+
+/* Másodlagos kapcsolat: e-mail a projektindító mellett. */
+.contact-quick{max-width:28rem;margin-top:clamp(1.25rem,3vw,2rem);padding:clamp(.95rem,2.4vw,1.35rem);border:1px solid #d5ddd1;border-radius:.9rem;background:#fdfbf6}
+.contact-quick h3{line-height:1.2;color:var(--text);font-size:clamp(1.08rem,1.7vw,1.3rem)}
+.contact .contact-quick p{font-size:.96rem;margin:.5rem 0 0;max-width:36ch}
+.contact-quick .button{margin-top:.8rem;min-height:44px}
+@media(max-width:700px){.contact-quick{max-width:none}}
