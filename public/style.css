@@ -139,3 +139,40 @@ h1{font-size:clamp(2rem,3.05vw,3.45rem);line-height:1.1;letter-spacing:-.05em;fo
 .service-note{font-size:.95rem}
 .service-next{background:#edf0e7;border-radius:1rem;padding:clamp(1rem,3vw,2.5rem)}
 @media(max-width:760px){.service-hero,.service-cards,.service-split{grid-template-columns:1fr}}
+
+/* Gabevill referencia */
+.projects .case-gabevill{
+  display:grid;grid-column:1/-1;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  align-items:center;gap:clamp(1.25rem,4vw,4rem);padding:clamp(1.2rem,4vw,3rem);
+  border:1px solid #d5ddd1;border-radius:1rem;background:#edf0e7
+}
+.case-gabevill h3{font-size:clamp(1.55rem,3vw,2.4rem);line-height:1.13;color:var(--text);max-width:23ch}
+.case-gabevill-copy>p:not(.case-kicker){max-width:64ch;margin:.8rem 0 0}
+.case-gabevill .case-kicker{margin:0 0 .55rem;font-size:.83rem;font-weight:800;letter-spacing:.065em;text-transform:uppercase;color:var(--green)}
+.case-gabevill .case-actions{align-items:center;margin-top:1rem}
+.case-gabevill .case-actions .button{margin-top:0}
+.case-gabevill-proof{padding:clamp(1rem,3vw,1.7rem);border:1px solid #d5ddd1;border-radius:.9rem;background:#fdfbf6}
+.case-gabevill-proof ol{padding-left:1.4rem;margin:.75rem 0 0}
+.case-gabevill-proof li+li{margin-top:.7rem}
+.case-gabevill-proof :is(strong,span){display:block}
+.case-gabevill-proof li::marker{font-weight:750;color:var(--green)}
+@media(max-width:760px){.projects .case-gabevill{grid-template-columns:1fr}}
+
+/* Eredeti ügyfélképernyőkép. A keret csak a telefon és a böngésző sávjait takarja. */
+.case-gabevill-photo{width:min(100%,16.5rem);margin:0 auto}
+.case-gabevill-frame{position:relative;overflow:hidden;aspect-ratio:921 / 1770;background:#fff;border-radius:1rem;box-shadow:0 12px 30px rgb(23 63 45 / 13%);outline:1px solid #d5ddd1}
+.case-gabevill-frame img{display:block;position:absolute;inset:auto 0 auto;top:-13.34%;width:100%;height:auto;max-width:none}
+.case-gabevill-photo figcaption{font-size:.84rem;line-height:1.4;margin-top:.85rem}
+@media(max-width:760px){.case-gabevill-photo{width:min(100%,15.5rem)}}
+
+/* Asztali igazítás: a cím és a mobilkép ugyanott kezdődjön. */
+@media(min-width:761px){.projects .case-gabevill{align-items:start}}
+
+/* IngatlanScan: képernyőkép a mintaadatok helyett */
+.scan-case-preview{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start;gap:clamp(1.25rem,4vw,4rem)}
+.scan-case-preview .scan-case-copy{min-width:0}
+.scan-case-photo{width:min(100%,19rem);margin:0 auto}
+.scan-case-frame{position:relative;overflow:hidden;aspect-ratio:945 / 1256;background:#0a131a;border-radius:1rem;box-shadow:0 12px 30px rgb(23 63 45 / 13%)}
+.scan-case-frame img{display:block;position:absolute;left:0;top:-39.49%;width:100%;height:auto;max-width:none}
+.scan-case-photo figcaption{font-size:.84rem;line-height:1.4;margin-top:.85rem}
+@media(max-width:760px){.scan-case-preview{grid-template-columns:1fr}.scan-case-photo{width:min(100%,17.5rem)}}
