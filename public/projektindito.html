@@ -22,18 +22,35 @@
   <a class="brand" href="/" aria-label="Cívis Webstúdió – főoldal"><img class="brand-logo" src="/assets/civis-webstudio-logo.webp" alt="Cívis" width="800" height="388"><span>Webstúdió</span></a>
   <a class="return-link" href="/">Vissza a főoldalra</a>
 </header>
-<main class="intake-layout">
+<main class="intake-layout" id="cover-screen">
   <section class="intake-cover" aria-labelledby="page-title">
     <div class="cover-content">
       <p class="cover-eyebrow">Cívis Webstúdió · Projektindító</p>
       <h1 id="page-title">A következő ügyfeled <em>online talál rád.</em></h1>
       <p class="cover-lead">Mesélj pár szóban a vállalkozásodról és arról, mire van szükséged. Ezek alapján személyre szabottan tudunk tovább beszélgetni.</p>
       <div class="cover-points"><span><b>01</b> Rövid kérdéssor</span><span><b>02</b> Kötetlen egyeztetés</span><span><b>03</b> Személyre szabott javaslat</span></div>
-      <a class="cover-cta" href="#kerdoiv">Kezdjük el <span aria-hidden="true">↓</span></a>
+      <button class="cover-cta" id="begin-questionnaire" type="button">Kezdjük el a kérdőívet <span aria-hidden="true">→</span></button>
       <p class="cover-small">Kitöltés: körülbelül 1 perc · Nincs megrendelési kötelezettség</p>
     </div>
     <div class="cover-decoration" aria-hidden="true"><span>C</span><i></i></div>
   </section>
+  <section class="cover-visual" aria-label="Weboldal és projektindító kérdőív látványterve">
+    <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+    <div class="browser-mockup">
+      <div class="mock-browserbar"><span></span><span></span><span></span><i>civiswebstudio.hu</i></div>
+      <div class="mock-page">
+        <div class="mock-brand"><b>C</b><span>Cívis <i>Webstúdió</i></span></div>
+        <div class="mock-hero"><div class="mock-copy"><small>WEBOLDALAK VÁLLALKOZÓKNAK</small><strong>Mutasd meg,<br>amitől <em>más vagy.</em></strong><p>Megjelenés, ami bizalmat épít és ügyfeleket hoz.</p><span class="mock-button"></span></div><div class="mock-image"><div class="mock-sun"></div><div class="mock-plant plant-a"></div><div class="mock-plant plant-b"></div><div class="mock-table"></div></div></div>
+        <div class="mock-bottom"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <div class="phone-mockup"><div class="phone-speaker"></div><div class="phone-screen"><div class="phone-brand">Cívis <span>Webstúdió</span></div><small>PROJEKTINDÍTÓ</small><b>Van már működő<br>vállalkozásod?</b><div class="phone-choice active"></div><div class="phone-choice"></div><div class="phone-continue">Tovább&nbsp; →</div></div></div>
+    <div class="visual-badge badge-top"><span>✦</span><div><b>Egyedi megjelenés</b><small>A vállalkozásodhoz szabva</small></div></div>
+    <div class="visual-badge badge-bottom"><span>✓</span><div><b>Mobilon is kényelmes</b><small>Egyszerű kitöltés, bárhonnan</small></div></div>
+  </section>
+</main>
+<main class="question-screen" id="question-screen" hidden>
+  <div class="question-toolbar"><button type="button" class="question-back" id="return-to-cover">← Vissza a fedőlapra</button><span>Cívis Webstúdió · Projektindító</span></div>
   <section class="intake-form-area" id="kerdoiv" aria-label="Projektindító kérdőív">
     <form class="intake-card" id="project-intake" novalidate>
       <div class="intake-progress">
@@ -118,5 +135,6 @@
 </main>
 <footer class="wrap intake-footer"><span>© 2026 Cívis Webstúdió</span><a href="/">civiswebstudio.hu</a></footer>
 <script src="/projektindito.js" defer></script>
+<script src="/projektindito-view.js" defer></script>
 </body>
 </html>
