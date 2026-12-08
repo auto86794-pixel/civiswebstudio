@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projektindító kérdőív | Cívis Webstúdió</title>
+<meta name="description" content="Pár rövid kérdésben mondd el, milyen weboldalt vagy webalkalmazást szeretnél. Kötetlen, személyre szabott egyeztetés a Cívis Webstúdióval.">
+<link rel="canonical" href="https://civiswebstudio.hu/projektindito.html">
+<meta property="og:title" content="Indítsuk el a webes projekted | Cívis Webstúdió">
+<meta property="og:description" content="Pár rövid kérdés, személyre szabott javaslat. Kezdjük el a projektedet.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:site_name" content="Cívis Webstúdió">
+<meta property="og:url" content="https://civiswebstudio.hu/projektindito.html">
+<meta property="og:image" content="https://civiswebstudio.hu/assets/hero.webp">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/projektindito.css">
+</head>
+<body class="intake-page">
+<header class="wrap top intake-top">
+  <a class="brand" href="/" aria-label="Cívis Webstúdió – főoldal"><img class="brand-logo" src="/assets/civis-webstudio-logo.webp" alt="Cívis" width="800" height="388"><span>Webstúdió</span></a>
+  <a class="return-link" href="/">Vissza a főoldalra</a>
+</header>
+<main class="intake-layout">
+  <section class="intake-cover" aria-labelledby="page-title">
+    <div class="cover-content">
+      <p class="cover-eyebrow">Cívis Webstúdió · Projektindító</p>
+      <h1 id="page-title">A következő ügyfeled <em>online talál rád.</em></h1>
+      <p class="cover-lead">Mesélj pár szóban a vállalkozásodról és arról, mire van szükséged. Ezek alapján személyre szabottan tudunk tovább beszélgetni.</p>
+      <div class="cover-points"><span><b>01</b> Rövid kérdéssor</span><span><b>02</b> Kötetlen egyeztetés</span><span><b>03</b> Személyre szabott javaslat</span></div>
+      <a class="cover-cta" href="#kerdoiv">Kezdjük el <span aria-hidden="true">↓</span></a>
+      <p class="cover-small">Kitöltés: körülbelül 1 perc · Nincs megrendelési kötelezettség</p>
+    </div>
+    <div class="cover-decoration" aria-hidden="true"><span>C</span><i></i></div>
+  </section>
+  <section class="intake-form-area" id="kerdoiv" aria-label="Projektindító kérdőív">
+    <form class="intake-card" id="project-intake" novalidate>
+      <div class="intake-progress">
+        <div class="progress-copy"><span id="step-status">1 / 5. lépés</span><strong id="progress-percent">20%</strong></div>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+      </div>
+      <fieldset class="intake-step">
+        <legend>Van már működő vállalkozásod?</legend>
+        <p class="step-hint">Válaszd ki, melyik helyzet illik rád.</p>
+        <label class="intake-option"><input type="radio" name="business_status" value="Igen, már működik" required><span>Igen, már működik</span></label>
+        <label class="intake-option"><input type="radio" name="business_status" value="Most indítom"><span>Most indítom</span></label>
+        <label class="intake-option"><input type="radio" name="business_status" value="Még csak tervezem"><span>Még csak tervezem</span></label>
+        <label class="intake-label">Mivel foglalkozol?
+          <input name="activity" maxlength="300" required placeholder="Például: könyvelés, szépségápolás…">
+        </label>
+      </fieldset>
+      <fieldset class="intake-step" hidden>
+        <legend>Van már weboldalad?</legend>
+        <p class="step-hint">Így látjuk, új oldalra vagy megújításra lenne szükség.</p>
+        <label class="intake-option"><input type="radio" name="website_status" value="Nincs még weboldalam" required><span>Nincs még weboldalam</span></label>
+        <label class="intake-option"><input type="radio" name="website_status" value="Van, de megújítanám"><span>Van, de megújítanám</span></label>
+        <label class="intake-option"><input type="radio" name="website_status" value="Van, és továbbfejleszteném"><span>Van, és továbbfejleszteném</span></label>
+      </fieldset>
+      <fieldset class="intake-step" hidden>
+        <legend>Milyen megoldást keresel?</legend>
+        <p class="step-hint">Válaszd ki, ami most a legközelebb áll az elképzelésedhez.</p>
+        <label class="intake-option"><input type="radio" name="service" value="Új weboldal" required><span>Új bemutatkozó weboldal</span></label>
+        <label class="intake-option"><input type="radio" name="service" value="Meglévő weboldal megújítása"><span>Meglévő weboldal megújítása</span></label>
+        <label class="intake-option"><input type="radio" name="service" value="Egyedi webapp"><span>Egyedi webalkalmazás</span></label>
+        <label class="intake-option"><input type="radio" name="service" value="Még nem tudom"><span>Még nem tudom, egyeztessünk</span></label>
+      </fieldset>
+      <fieldset class="intake-step" hidden>
+        <legend>Mit szeretnél elérni?</legend>
+        <p class="step-hint">Válaszd ki a fő célt, a funkcióknál pedig jelölj meg egyet vagy többet.</p>
+        <label class="intake-label">A legfontosabb célod
+          <select name="goal" required>
+            <option value="" selected disabled>Válassz egyet</option>
+            <option>Új ügyfelek szerzése</option><option>Szolgáltatások bemutatása</option><option>Online jelenlét kialakítása</option><option>Munkafolyamatok digitalizálása</option>
+          </select>
+        </label>
+        <span class="field-title">Milyen funkciókra lehet szükséged?</span>
+        <div class="intake-checks">
+          <label><input type="checkbox" name="feature_option" value="Kapcsolatfelvételi űrlap">Kapcsolatfelvételi űrlap</label>
+          <label><input type="checkbox" name="feature_option" value="Időpontfoglalás">Időpontfoglalás</label>
+          <label><input type="checkbox" name="feature_option" value="Adminfelület">Adminfelület</label>
+          <label><input type="checkbox" name="feature_option" value="Képgaléria">Képgaléria</label>
+          <label><input type="checkbox" name="feature_option" value="Egyedi funkciók">Egyedi funkciók</label>
+          <label><input type="checkbox" name="feature_option" value="Még nem tudom">Még nem tudom</label>
+        </div>
+        <label class="intake-label">Mikorra tervezed?
+          <select name="timing" required>
+            <option value="" selected disabled>Válassz egyet</option>
+            <option>Minél hamarabb</option><option>Egy hónapon belül</option><option>1–3 hónapon belül</option><option>Egyelőre tájékozódom</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset class="intake-step" hidden>
+        <legend>Hogyan érhetünk el?</legend>
+        <p class="step-hint">A válaszaid alapján felvesszük veled a kapcsolatot.</p>
+        <div class="intake-two-col">
+          <label class="intake-label">Név<input name="name" autocomplete="name" maxlength="100" required placeholder="Teljes neved"></label>
+          <label class="intake-label">E-mail-cím<input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="nev@ceg.hu"></label>
+        </div>
+        <div class="intake-two-col">
+          <label class="intake-label">Vállalkozás neve <small>opcionális</small><input name="business" autocomplete="organization" maxlength="150"></label>
+          <label class="intake-label">Telefonszám <small>opcionális</small><input name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+36 …"></label>
+        </div>
+        <label class="intake-label">Van még valami, amit tudnunk kell? <small>opcionális</small><textarea name="message" rows="3" maxlength="3000" placeholder="Pár mondat az elképzelésedről"></textarea></label>
+        <label class="intake-consent"><input type="checkbox" name="contact_consent" value="Igen" required><span>Hozzájárulok, hogy a megadott adataimat a megkeresésem megválaszolásához kezeljétek.</span></label>
+        <p class="privacy-note">Az űrlap kitöltése kötetlen érdeklődés, nem jár megrendelési vagy fizetési kötelezettséggel.</p>
+      </fieldset>
+      <div class="honeypot" aria-hidden="true"><label>Weboldal<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></p>
+      <div class="intake-actions">
+        <button type="button" class="previous-button" id="step-back" hidden>← Vissza</button>
+        <button type="button" class="next-button" id="step-next">Tovább <span aria-hidden="true">→</span></button>
+        <button type="submit" class="next-button" id="step-submit" hidden>Kérdés elküldése <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+    <div class="intake-success" id="intake-success" hidden role="status"><span class="success-mark">✓</span><h2>Köszönjük az érdeklődést!</h2><p>Megkaptuk a válaszaidat. Hamarosan felvesszük veled a kapcsolatot, hogy átbeszéljük az elképzeléseidet.</p><a href="/">Vissza a Cívis Webstúdió oldalára</a></div>
+  </section>
+</main>
+<footer class="wrap intake-footer"><span>© 2026 Cívis Webstúdió</span><a href="/">civiswebstudio.hu</a></footer>
+<script src="/projektindito.js" defer></script>
+</body>
+</html>
